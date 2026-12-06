@@ -8,6 +8,26 @@ same Ruby version, and the same report items, summary and report text, with
 any of Flay's options (`fuzzy`, `liberal`, `diff`, `filters`, `only`,
 `summary`, `number`, `verbose`) and with its ERB plugin.
 
+## Credit
+
+The code in `flay_rs` was generated from the work of Ryan Davis:
+[Flay](https://github.com/seattlerb/flay) 2.14.5, the Ruby gem whose
+structural hashing, mass, pruning and reports it reproduces. All credit for
+the design of that analysis goes to him.
+
+`flay_rs` ports code from these projects, whose copyright holders keep
+their rights under each project's license:
+
+| Project | Copyright | License |
+| --- | --- | --- |
+| [Flay](https://github.com/seattlerb/flay) | Ryan Davis, Seattle.rb | MIT |
+| [sexp_processor](https://github.com/seattlerb/sexp_processor) | Ryan Davis, seattle.rb | MIT |
+| [ruby2ruby](https://github.com/seattlerb/ruby2ruby) | Ryan Davis, seattle.rb | MIT |
+| [Erubi](https://github.com/jeremyevans/erubi) | kuwata-lab.com; Jeremy Evans | MIT |
+| [Prism](https://github.com/ruby/prism) (`Prism::Translation::RubyParser`) | Ruby developers | MIT |
+| [Ruby](https://github.com/ruby/ruby) (`sort_by`'s introsort) | Yukihiro Matsumoto | BSD-2-Clause |
+
+The full notices are in `THIRD_PARTY_NOTICES.md`.
 
 ## How it works
 
