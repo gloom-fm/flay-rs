@@ -9,6 +9,7 @@ rust-version = "1.85" # magnus 0.9 requires 1.85
 license = "MIT"
 authors = ["Eric Burns"]
 homepage = "https://gloom.fm"
+repository = "https://github.com/gloom-fm/flay-rs"
 
 [workspace.dependencies]
 ruby-prism = "=2.1.0"
