@@ -19,6 +19,7 @@ Gem::Specification.new do |spec|
     "lib/**/*.rb",
     "ext/flay_rs/**/*.{rb,rs,toml}",
     "crates/flay-core/**/*.{rs,toml}",
+    "crates/flay-cli/**/*.{rs,toml}",
     "Cargo.toml", "Cargo.lock",
     "README.md", "DIVERGENCES.md", "LICENSE", "THIRD_PARTY_NOTICES.md"
   ]
