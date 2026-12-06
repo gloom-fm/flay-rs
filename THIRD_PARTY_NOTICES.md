@@ -38,7 +38,7 @@ License: MIT (text below).
 
 ## Prism 2.1.0
 
-`Prism::Translation::RubyParser` (`translation.rs`/`translate.rs`, `attach_comments.rs`).
+`Prism::Translation::RubyParser` (`translate.rs`, `attach_comments.rs`).
 
 Copyright 2022-present, Ruby developers
 
