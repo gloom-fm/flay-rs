@@ -162,15 +162,13 @@ pub fn skip_warnings(path: &str, message: &str) -> [String; 2] {
 /// The message of the `NoMethodError` that `process_sexp(file)` raises when
 /// `filter_sexp` calls `delete_if` on the file name, in the wording of the
 /// given `RUBY_VERSION`.
-pub fn process_sexp_message(path: &str, ruby_version: &str) -> String {
+pub fn process_sexp_message(ruby_version: &str) -> String {
     let mut parts = ruby_version.split('.').map(|part| part.parse::<u32>().unwrap_or(0));
     let version = (parts.next().unwrap_or(0), parts.next().unwrap_or(0));
     if ruby_version == "latest" || version >= (3, 4) {
         "undefined method 'delete_if' for an instance of String".to_string()
-    } else if version >= (3, 3) {
-        "undefined method `delete_if' for an instance of String".to_string()
     } else {
-        format!("undefined method `delete_if' for {}:String", crate::ruby_format::string_inspect(path))
+        "undefined method `delete_if' for an instance of String".to_string()
     }
 }
 
@@ -221,7 +219,7 @@ impl Flay {
             }
             if let Some(reason) = skip_reason(handler.handler, parsed.as_ref()) {
                 let message = match reason {
-                    SkipReason::ProcessSexp => process_sexp_message(path, options.ruby_version),
+                    SkipReason::ProcessSexp => process_sexp_message(options.ruby_version),
                     SkipReason::ProcessFuzzy => PROCESS_FUZZY_MESSAGE.to_string(),
                     SkipReason::Unreadable(message) | SkipReason::SyntaxError(message) => message.to_string(),
                     SkipReason::Raised(exception) => exception.message.clone(),
@@ -271,9 +269,8 @@ mod tests {
 
     #[test]
     fn process_sexp_message_follows_the_ruby_version() {
-        assert_eq!(process_sexp_message("a.sexp", "3.4.1"), "undefined method 'delete_if' for an instance of String");
-        assert_eq!(process_sexp_message("a.sexp", "3.3.0"), "undefined method `delete_if' for an instance of String");
-        assert_eq!(process_sexp_message("a.sexp", "3.2.9"), "undefined method `delete_if' for \"a.sexp\":String");
+        assert_eq!(process_sexp_message("3.4.1"), "undefined method 'delete_if' for an instance of String");
+        assert_eq!(process_sexp_message("3.3.0"), "undefined method `delete_if' for an instance of String");
     }
 
     #[test]

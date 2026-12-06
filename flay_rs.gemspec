@@ -13,7 +13,7 @@ Gem::Specification.new do |spec|
   spec.authors = ["Eric Burns"]
   spec.homepage = "https://gloom.fm"
   spec.license = "MIT"
-  spec.required_ruby_version = ">= 3.1"
+  spec.required_ruby_version = ">= 3.3"
 
   spec.files = Dir[
     "lib/**/*.rb",

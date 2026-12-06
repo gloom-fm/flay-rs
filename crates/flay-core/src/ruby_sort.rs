@@ -1,48 +1,28 @@
 //! The order Ruby's `Enumerable#sort_by` gives. `sort_by` is not stable, so
 //! elements with equal keys come out in the order Ruby's algorithm leaves
-//! them, and that algorithm depends on the Ruby version:
+//! them:
 //!
-//! - From Ruby 3.3, when every key is a Float or an Integer, `sort_by` uses
-//!   its own introsort (`rb_uniform_intro_sort_2` in `enum.c`), the same in
-//!   3.3, 3.4 and 4.0. [`sort_by_numeric_keys`] ports it.
-//! - Otherwise, and for any key before Ruby 3.3, it calls `ruby_qsort`, which
-//!   is the C library's `qsort_r` when that is GNU's (`HAVE_GNU_QSORT_R`).
-//!   [`ruby_qsort`] calls the same function.
+//! - When every key is a Float or an Integer, `sort_by` uses its own
+//!   introsort (`rb_uniform_intro_sort_2` in `enum.c`), the same in 3.3, 3.4
+//!   and 4.0. [`sort_by_numeric_keys`] ports it.
+//! - Otherwise it calls `ruby_qsort`, which is the C library's `qsort_r` when
+//!   that is GNU's (`HAVE_GNU_QSORT_R`). [`ruby_qsort`] calls the same
+//!   function.
 
 use std::cmp::Ordering;
 
-/// One `sort_by` entry: the key and the element's index. Ruby sorts
-/// `[key, value]` pairs of two `VALUE`s, 16 bytes; this has the same size so
-/// that `qsort_r` makes the same choices.
+/// One `sort_by` entry: the key and the element's index.
 type Entry = (f64, usize);
 
 /// The indexes of `keys` in the order `sort_by` yields the elements, for
-/// keys that are all Floats or Integers (given here as `f64`) under the
-/// given `RUBY_VERSION`.
-pub fn sort_by_numeric_keys(keys: &[f64], ruby_version: &str) -> Vec<usize> {
+/// keys that are all Floats or Integers (given here as `f64`).
+pub fn sort_by_numeric_keys(keys: &[f64]) -> Vec<usize> {
     let mut entries: Vec<Entry> = keys.iter().copied().zip(0..).collect();
     // `if (RARRAY_LEN(ary) > 2)`: the buffer holds two VALUEs per element.
     if entries.len() > 1 {
-        if has_uniform_sort(ruby_version) {
-            uniform_intro_sort(&mut entries);
-        } else {
-            ruby_qsort(&mut entries, |a, b| float_cmp(a.0, b.0));
-        }
+        uniform_intro_sort(&mut entries);
     }
     entries.into_iter().map(|(_, index)| index).collect()
-}
-
-/// Whether `sort_by` has the introsort for Float and Integer keys (Ruby 3.3
-/// and later).
-fn has_uniform_sort(ruby_version: &str) -> bool {
-    let mut parts = ruby_version.split('.').map(|part| part.parse::<u32>().unwrap_or(0));
-    let (major, minor) = (parts.next().unwrap_or(0), parts.next().unwrap_or(0));
-    (major, minor) >= (3, 3)
-}
-
-/// `rb_float_cmp` for the keys `sort_by` compares: -1, 0 or 1.
-fn float_cmp(a: f64, b: f64) -> Ordering {
-    a.partial_cmp(&b).unwrap_or(Ordering::Equal)
 }
 
 /// `rb_uniform_is_less`.
@@ -235,7 +215,7 @@ mod tests {
     use super::*;
 
     /// `(1..40).map { |i| -(i % 3).to_f }`, sorted with `sort_by` on Ruby
-    /// 3.3.14 and 3.2.10 (x86_64 Linux, glibc 2.43): the 1-based positions.
+    /// 3.3.14 (x86_64 Linux): the 1-based positions.
     const KEYS_40: fn() -> Vec<f64> = || (1..=40).map(|i| -f64::from(i % 3)).collect();
 
     fn one_based(order: Vec<usize>) -> Vec<usize> {
@@ -248,30 +228,19 @@ mod tests {
             20, 23, 17, 26, 14, 29, 11, 32, 8, 35, 5, 38, 2, 31, 34, 28, 37, 25, 22, 40, 1, 4, 7, 10, 13, 16, 19, 15,
             27, 12, 30, 24, 9, 33, 18, 6, 36, 3, 39, 21,
         ];
-        assert_eq!(one_based(sort_by_numeric_keys(&KEYS_40(), "3.3.14")), expected);
-        assert_eq!(one_based(sort_by_numeric_keys(&KEYS_40(), "4.0.0")), expected);
-    }
-
-    #[cfg(all(target_os = "linux", target_env = "gnu"))]
-    #[test]
-    fn ruby_3_2_order_for_ties() {
-        let expected = [
-            2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34, 37, 40, 3, 6,
-            9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39,
-        ];
-        assert_eq!(one_based(sort_by_numeric_keys(&KEYS_40(), "3.2.10")), expected);
+        assert_eq!(one_based(sort_by_numeric_keys(&KEYS_40())), expected);
     }
 
     #[test]
     fn sorted_keys_keep_their_order() {
-        assert_eq!(sort_by_numeric_keys(&[1.0, 1.0, 2.0], "3.3.0"), vec![0, 1, 2]);
-        assert_eq!(sort_by_numeric_keys(&[], "3.3.0"), Vec::<usize>::new());
+        assert_eq!(sort_by_numeric_keys(&[1.0, 1.0, 2.0]), vec![0, 1, 2]);
+        assert_eq!(sort_by_numeric_keys(&[]), Vec::<usize>::new());
     }
 
     #[test]
     fn deep_inputs_use_heapsort_and_stay_sorted() {
         let keys: Vec<f64> = (0..5000).map(|i| f64::from((i * 7919) % 101)).collect();
-        let order = sort_by_numeric_keys(&keys, "3.3.0");
+        let order = sort_by_numeric_keys(&keys);
         assert!(order.windows(2).all(|pair| keys[pair[0]] <= keys[pair[1]]));
     }
 }

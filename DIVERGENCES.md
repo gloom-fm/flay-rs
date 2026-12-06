@@ -12,7 +12,6 @@ outside the parity contract.
 | A `Sexp::Pattern` filter whose regexp uses look-behind, back-references, `\p{...}`, POSIX brackets, nested or intersected character classes, `\G`, `\K`, `\R`, `\X`, `\c`, absent operators, conditionals, the `a`, `d` or `u` options, or a multibyte encoding other than UTF-8 | Matched by Onigmo | `process` raises `NotImplementedError` when it starts |
 | `diff` report: comments above `class`, `module` and `def` | Kept on the sexps from parsing | Read again from the file when the report is written; a file changed in between gives that file's new comments, a file removed in between raises `Errno::ENOENT` |
 | `diff` report without the ruby2ruby gem | Prints `ruby2ruby is required for diff` for each node | Prints the code: Ruby2Ruby 2.6.2 is ported to Rust |
-| Messages of `NoMethodError` raised by filters under Ruby 3.2, for a receiver other than nil, true or false | Ruby 3.2 names the receiver with `inspect`, for example `` for :a:Symbol `` | Ruby 3.3's wording, `for an instance of Symbol` |
 | `parser: RubyParser` (`--legacy`) | Parses with the ruby_parser gem | Always parses as the default parser, `Prism::Translation::RubyParser`, does |
 | `timeout` option | Parsing is wrapped in `Timeout.timeout(timeout)` | Accepted and ignored |
 | Values in `Flay#hashes` | `Sexp` objects | `FlayRs::Node` structs with `sexp_type`/`first`, `file`, `line`, `mass`, `structural_hash` and `modified?`; no children |
@@ -21,4 +20,4 @@ outside the parity contract.
 | Invalid multibyte characters in a regexp in a source encoding other than UTF-8 (for example Shift_JIS) | `Regexp.new` raises; Flay skips the file | Not checked; the file is processed |
 | `Rational == Float` inside sexps compared for `identical`, with a numerator or denominator above 2**53 | Ruby's exact `Rational#to_f` | `numerator.to_f / denominator.to_f` |
 | Messages of exceptions other than syntax errors in the warnings for skipped files | Ruby's wording | Same exception class; the wording may differ |
-| Ruby versions | Any | Parity verified under Ruby 3.2, 3.3, 3.4 and 4.0 |
+| Ruby versions | Any | Parity verified under Ruby 3.3, 3.4 and 4.0 |

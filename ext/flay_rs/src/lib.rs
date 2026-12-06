@@ -450,7 +450,7 @@ fn ruby_exception(ruby: &Ruby, exception: &RubyException) -> Error {
 
 /// For a NoMethodError message flay-core writes for nil, true or false
 /// (`` undefined method `name' for nil ``), the message the running Ruby
-/// gives: Ruby 3.2 writes `for nil:NilClass`, Ruby 3.4 quotes `'name'`.
+/// gives: Ruby 3.4 and later quote `'name'`.
 fn no_method_error_message_for_literal(ruby: &Ruby, message: &str) -> Option<String> {
     let rest = message.strip_prefix("undefined method `")?;
     let (name, receiver) = rest.split_once("' for ")?;
