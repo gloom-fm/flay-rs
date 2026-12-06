@@ -11,6 +11,7 @@ Gem::Specification.new do |spec|
     checks and node locations by building the same sexp tree in Rust.
   TEXT
   spec.authors = ["Eric Burns"]
+  spec.homepage = "https://gloom.fm"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.1"
 

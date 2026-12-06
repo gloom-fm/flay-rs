@@ -5,6 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
+homepage.workspace = true
 description = "Flay 2.14.5's structural duplication analysis for Ruby, computed from Prism's syntax tree"
 readme = "README.md"
 keywords = ["ruby", "flay", "duplication", "static-analysis", "prism"]
