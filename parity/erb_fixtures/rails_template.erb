@@ -1,0 +1,21 @@
+<% content_for :title, "Users" %>
+<h1>Users</h1>
+
+<%= render 'shared/flash' %>
+<table>
+  <% @users.each do |user| %>
+    <tr class="<%= cycle('odd', 'even') %>">
+      <td><%= link_to user.name, user_path(user) %></td>
+      <td><%= user.email %></td>
+      <%# TODO: actions %>
+      <td><%= link_to 'Edit', edit_user_path(user) if can?(:edit, user) %></td>
+    </tr>
+  <% end %>
+</table>
+
+<%= form_with model: @user do |form| %>
+  <%= form.label :name %>
+  <%= form.text_field :name %>
+  <%= form.submit %>
+<% end %>
+<script>var x = '<%= j @value %>';</script>

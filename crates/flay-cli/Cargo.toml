@@ -1,0 +1,20 @@
+[package]
+name = "flay-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "flay-rs: Flay 2.14.5's structural duplication analysis for Ruby files, as JSON"
+readme = "README.md"
+keywords = ["ruby", "flay", "duplication", "static-analysis", "cli"]
+categories = ["development-tools", "command-line-utilities"]
+
+[dependencies]
+flay-core = { version = "0.1.0", path = "../flay-core" }
+rayon.workspace = true
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+
+[[bin]]
+name = "flay-rs"
+path = "src/main.rs"

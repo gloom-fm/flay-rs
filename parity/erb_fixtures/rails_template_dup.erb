@@ -1,0 +1,9 @@
+<table>
+  <% @posts.each do |post| %>
+    <tr class="<%= cycle('odd', 'even') %>">
+      <td><%= link_to post.name, post_path(post) %></td>
+      <td><%= post.email %></td>
+      <td><%= link_to 'Edit', edit_post_path(post) if can?(:edit, post) %></td>
+    </tr>
+  <% end %>
+</table>

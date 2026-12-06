@@ -1,0 +1,19 @@
+<%= form_for @user do |f| %>
+  <%= f.text_field :name %>
+<% end %>
+<%= link_to path do %>
+label
+<% end %>
+<%= content_tag(:div)do %>x<% end %>
+<%= render layout: 'x' do |a, b| %>y<% end %>
+<%= capture { %>z<% } %>
+<%= capture { |x| %>z<% } %>
+<%= list.map { |i| i * 2 }.join %>
+<%= todo %>
+<%= foo do	%>q<% end %>
+<%= foo do |x| 
+ %>q<% end %>
+<%== safe_block do %>q<% end %>
+<%= foo do -%>
+q
+<% end -%>

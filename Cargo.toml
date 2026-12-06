@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = ["crates/flay-core", "crates/flay-cli", "ext/flay_rs"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85" # magnus 0.9 requires 1.85
+license = "MIT"
+authors = ["Eric"]
+
+[workspace.dependencies]
+ruby-prism = "=2.1.0"
+ruby-prism-sys = "=2.1.0"
+indexmap = "2"
+rayon = "1"
+crc32fast = "1"
+
+[profile.release]
+lto = true
+codegen-units = 1

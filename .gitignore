@@ -1,0 +1,10 @@
+/target/
+/tmp/
+/vendor/
+/parity/vendor/
+/lib/flay_rs/*.so
+/lib/flay_rs/*.bundle
+/lib/flay_rs/*/
+/pkg/
+Gemfile.lock
+parity/Gemfile.lock

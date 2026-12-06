@@ -1,0 +1,15 @@
+[package]
+name = "flay_rs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+flay-core = { path = "../../crates/flay-core" }
+magnus = "0.9"
