@@ -10,7 +10,7 @@ Gem::Specification.new do |spec|
     FlayRs reproduces Flay #{FlayRs::FLAY_COMPAT}'s structural hashes, masses, identical
     checks and node locations by building the same sexp tree in Rust.
   TEXT
-  spec.authors = ["Eric"]
+  spec.authors = ["Eric Burns"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.1"
 

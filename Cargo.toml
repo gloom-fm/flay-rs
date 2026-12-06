@@ -7,7 +7,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.85" # magnus 0.9 requires 1.85
 license = "MIT"
-authors = ["Eric"]
+authors = ["Eric Burns"]
 
 [workspace.dependencies]
 ruby-prism = "=2.1.0"
