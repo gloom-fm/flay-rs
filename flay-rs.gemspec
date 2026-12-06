@@ -3,7 +3,7 @@
 require_relative "lib/flay_rs/version"
 
 Gem::Specification.new do |spec|
-  spec.name = "flay_rs"
+  spec.name = "flay-rs"
   spec.version = FlayRs::VERSION
   spec.summary = "Flay #{FlayRs::FLAY_COMPAT} duplication analysis, computed in Rust from Prism's syntax tree"
   spec.description = <<~TEXT

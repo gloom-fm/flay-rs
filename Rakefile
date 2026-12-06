@@ -4,7 +4,7 @@ require "bundler/gem_tasks"
 require "rake/testtask"
 require "rb_sys/extensiontask"
 
-GEMSPEC = Gem::Specification.load("flay_rs.gemspec")
+GEMSPEC = Gem::Specification.load("flay-rs.gemspec")
 
 RbSys::ExtensionTask.new("flay_rs", GEMSPEC) do |ext|
   ext.lib_dir = "lib/flay_rs"

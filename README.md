@@ -27,7 +27,7 @@ The Ruby gem builds the extension with Cargo, so you will need Rust 1.85 or late
 As a Ruby gem:
 
 ```sh
-gem install flay_rs
+gem install flay-rs
 ```
 
 As a Rust library or the `flay-rs` binary:
