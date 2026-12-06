@@ -1,6 +1,6 @@
 # Third-party notices
 
-`flay_rs` ports code from the projects below. Their copyright notices and
+`flay-rs` ports code from the projects below. Their copyright notices and
 licenses apply to the parts ported from them.
 
 ## Flay 2.14.5

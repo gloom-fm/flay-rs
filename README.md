@@ -1,7 +1,7 @@
-# flay_rs
+# flay-rs
 
 Flay 2.14.5's duplication analysis, computed in Rust from Prism's syntax
-tree. For any set of Ruby files, `flay_rs` returns the same `hashes`
+tree. For any set of Ruby files, `flay-rs` returns the same `hashes`
 (structural hash to nodes, in Flay's order, with each node's type, file, line
 and mass), `masses`, `identical` and `total` as Flay 2.14.5 running under the
 same Ruby version, and the same report items, summary and report text, with
@@ -10,12 +10,12 @@ any of Flay's options (`fuzzy`, `liberal`, `diff`, `filters`, `only`,
 
 ## Credit
 
-The code in `flay_rs` was generated from the work of Ryan Davis:
+The code in `flay-rs` was generated from the work of Ryan Davis:
 [Flay](https://github.com/seattlerb/flay) 2.14.5, the Ruby gem whose
 structural hashing, mass, pruning and reports it reproduces. All credit for
 the design of that analysis goes to him.
 
-`flay_rs` ports code from these projects, whose copyright holders keep
+`flay-rs` ports code from these projects, whose copyright holders keep
 their rights under each project's license:
 
 | Project | Copyright | License |
@@ -32,7 +32,7 @@ The full notices are in `THIRD_PARTY_NOTICES.md`.
 
 Flay 2.14.5 parses each file with `Prism::Translation::RubyParser` (plus two
 methods Flay patches in), then hashes the structure of every sexp in the
-resulting ruby_parser tree. Unlike `flog_rs`, `flay-core` builds that tree:
+resulting ruby_parser tree. Unlike `flog-rs`, `flay-core` builds that tree:
 Flay compares whole subtrees (`identical` uses `Sexp#==`) and hashes every
 node, so there is no shortcut.
 
@@ -173,7 +173,7 @@ raises, if any) and the warnings. On the Ruby 3.3 standard library there are
 no differences with `fuzzy` 1 to 3 and `liberal` at masses 4 to 32, with
 `diff` (alone and with `fuzzy`), and with sets of filters; nor on every
 installed gem (20,516 files) with `fuzzy` 1 and `liberal` at mass 16 (Flay
-447s, `flay_rs` 21s). Flay's Ruby2Ruby raises on some nodes, which ends the
+447s, `flay-rs` 21s). Flay's Ruby2Ruby raises on some nodes, which ends the
 `diff` report early, so the `diff` report was also compared one standard
 library directory at a time (103 reports, 12,323 lines) and one installed gem
 at a time (414 reports, 335,329 lines), with no differences. `parity/run_erb.sh`
@@ -186,5 +186,5 @@ compare the Ruby2Ruby and `Sexp::Matcher` ports on their own.
 
 ## License
 
-MIT (see `LICENSE`). `flay_rs` ports code from Flay and other projects;
+MIT (see `LICENSE`). `flay-rs` ports code from Flay and other projects;
 their notices are in `THIRD_PARTY_NOTICES.md`.

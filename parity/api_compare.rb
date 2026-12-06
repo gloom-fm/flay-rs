@@ -11,7 +11,7 @@
 # Each --filter is parsed with Sexp::Matcher.parse and added to
 # option[:filters].
 #
-# Run from flay_rs/ (its Gemfile has flay, ruby2ruby and the compiled
+# Run from flay-rs/ (its Gemfile has flay, ruby2ruby and the compiled
 # extension). Directories are searched for *.rb (and *.erb with --erb).
 # Exits 1 when anything differs.
 
