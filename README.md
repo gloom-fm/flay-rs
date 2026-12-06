@@ -25,7 +25,6 @@ their rights under each project's license:
 | [ruby2ruby](https://github.com/seattlerb/ruby2ruby) | Ryan Davis, seattle.rb | MIT |
 | [Erubi](https://github.com/jeremyevans/erubi) | kuwata-lab.com; Jeremy Evans | MIT |
 | [Prism](https://github.com/ruby/prism) (`Prism::Translation::RubyParser`) | Ruby developers | MIT |
-| [Ruby](https://github.com/ruby/ruby) (`sort_by`'s introsort) | Yukihiro Matsumoto | BSD-2-Clause |
 
 The full notices are in `THIRD_PARTY_NOTICES.md`.
 
